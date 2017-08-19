@@ -2,9 +2,7 @@
 Bg:
 图片轮播器数不胜数，但大多是UIScrollView + OC实现的，心血来潮，决定用Swift+UICollectionView造个轮子玩玩HHScrollView:https://github.com/wanghhh/HHScrollView#hhscrollview。
 先看下效果图：
-
-Untitled.gif
-Untitled.gif
+![](http://upload-images.jianshu.io/upload_images/4130078-7af6c0d08bfc711c.gif?imageMogr2/auto-orient/strip)
 轮播器调用方法：
 在控制器的viewDidLoad() 中：
 
@@ -36,13 +34,10 @@ Untitled.gif
 为了解决这个问题，我们可以通过扩大item的个数的方法解决它，无限轮播的关键就在于此：
 1.将数据源方法返回的item个数设置未imgUrls.count（imgUrls是网络图片url或本地图片的数组）的2倍，在collectionView加载完成后默认滚动到索引为imgUrls.count的位置，这样cell就可以向左或右滚动了。
 例如：我们想加载3张图片，那么collectionView：初始位置应该在"图片1"的位置，如下图：
-
-QQ20170819-2@2x.png
-QQ20170819-2@2x.png
+![](http://upload-images.jianshu.io/upload_images/4130078-c5739cd06f30a3a5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 2.当collectionView滚动到最后一张的时候，即滚到"图片3-2"的位置时，让collectionView回到"图片3-1"的位置，这样就可以继续向右滚动了。同理，当collectionView滚动到第一张的时候，即滚到"图片1-1"的位置时，让collectionView回到"图片1-2"的位置，这样就可以继续向左滚动了。如下图：
 
-QQ20170819-3@2x.png
-QQ20170819-3@2x.png
+![](http://upload-images.jianshu.io/upload_images/4130078-31b23280fca54629.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 以上就是无限轮播的基本实现原理了。
 关键代码：
 
